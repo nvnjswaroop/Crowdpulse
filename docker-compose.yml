@@ -1,0 +1,15 @@
+services:
+  crowdpulse:
+    build: .
+    ports:
+      - "3000:3000"          # judges open :3000 and get the app, not a default page
+    environment:
+      PORT: 3000
+      AI_MODE: rules         # no OpenAI/Google key needed; rules mode cannot fail
+      # AI_MODE: live        # optional: set LLMURL/LLM_API_KEY to use a model
+    volumes:
+      - crowdpulse-data:/app/data   # reports survive a restart
+    restart: unless-stopped
+
+volumes:
+  crowdpulse-data:

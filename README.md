@@ -11,6 +11,19 @@ Report page and the confidence breakdown: `docs/report.png`, `docs/issue-detail.
 
 ---
 
+## Run it with Docker (one command, no keys)
+
+```bash
+docker compose up --build      # then open http://localhost:3000
+```
+
+That is the whole setup. No `.env`, no API key, no database, no external service.
+`AI_MODE=rules` is the default inside the container, so the app is fully working on
+first boot; a model key is only needed if you deliberately switch to live analysis.
+Reports persist in a named volume (`crowdpulse-data`).
+
+---
+
 ## Run it (3 commands)
 
 ```bash
@@ -189,12 +202,20 @@ evening. The Leaflet + OSM path above answers "all of India" today.
   build prompts were dictated with Flow. See *How Wispr Flow is used* above.
 - Any Indian language: English, Hindi and Telugu ship in the rules normalizer and the
   dictation chip; adding a language is one entry in `LEX` (server/core.js).
-- Rounds: Round 1 closes 29 Nov 23:59 IST. **Round 2 build is submitted 30 Nov**, one
-  problem statement for everyone, released 27 Nov on the participant dashboard.
-- Not verifiable from outside: Round 2's exact submission checklist and the released
-  problem statement live behind the login at `hackos.scaler.com/wispr/dashboard.html`.
-  Read those before submitting — if the statement is narrower than civic reporting,
-  CrowdPulse answers it with a category or two added to `LEX`, not a rewrite.
+- Rounds: Round 1 closes 29 Nov 23:59 IST. **Round 2 build is submitted 30 Nov 23:59**,
+  one problem statement for everyone. One submission only.
+- Round 2 build checklist (from the participant dashboard), point by point:
+
+| Requirement | Where |
+|---|---|
+| Public GitHub project | github.com/nvnjswaroop/Crowdpulse |
+| `docker-compose.yml`, one command | `docker compose up --build` — verified: builds, boots, serves on :3000 |
+| Port exposes the app, not a default page | `3000:3000` → CrowdPulse UI (checked: title, JS asset, `/api/health` all 200) |
+| Starts with no secret keys | verified. `AI_MODE=rules` is the default; no key is read unless you opt in |
+| `.env.example` with placeholders, starts without `.env` | `.env.example` committed; container boots with no `.env` |
+| ~300+ lines written during the hackathon | 1,228 lines across 8 source files, plus the self-check in `server/core.js` |
+| Video ≤ 3 min, public or unlisted | to record — script in the original plan, 6 beats |
+| Deck as PDF, text-first, covering problem/solution, users, dependencies, launch | `DECK.md` — six sections in exactly that order |
 
 ## Known limits
 
