@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>CrowdPulse — pitch deck</title>
+<style>
+  @page { size: A4; margin: 18mm 18mm 16mm; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font: 11.5pt/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         color: #14202e; margin: 0; }
+  section { page-break-before: always; }
+  section:first-of-type { page-break-before: avoid; }
+  .kicker { font-size: 8.5pt; text-transform: uppercase; color: #6b7c93; margin: 0 0 6px; letter-spacing: 0; }
+  h1 { font-size: 30pt; line-height: 1.1; margin: 0 0 10px; letter-spacing: -.02em; }
+  h2 { font-size: 17pt; margin: 0 0 10px; letter-spacing: -.01em; }
+  h3 { font-size: 11pt; margin: 16px 0 4px; }
+  p { margin: 0 0 10px; }
+  .lede { font-size: 14pt; color: #33475f; }
+  ul { margin: 0 0 10px; padding-left: 20px; }
+  li { margin: 0 0 6px; }
+  code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 9.6pt;
+         background: #eef2f7; padding: 1px 4px; border-radius: 3px; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 12px; font-size: 9.8pt; }
+  th, td { border: 1px solid #ccd6e2; padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: #f2f6fa; font-weight: 600; }
+  .rule { height: 3px; width: 46px; background: #14202e; margin: 0 0 14px; }
+  .foot { position: fixed; bottom: 0; left: 0; right: 0; font-size: 8pt; color: #8a99ab; }
+  .big { font-size: 15pt; font-weight: 600; margin: 0 0 8px; }
+  .grid { display: block; }
+  .box { border: 1px solid #ccd6e2; border-radius: 6px; padding: 10px 12px; margin-bottom: 10px; }
+  .formula { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 9.8pt;
+             background: #eef2f7; padding: 6px 8px; border-radius: 3px; margin: 0 0 10px; white-space: normal; }
+</style>
+</head>
+<body>
+
+<section>
+  <p class="kicker">CrowdPulse · Scaler × Wispr Flow · Round 2</p>
+  <h1>Many voices, one issue.</h1>
+  <div class="rule"></div>
+  <p class="lede">Speak a civic problem in English, Hindi or Telugu. CrowdPulse groups it
+  with the neighbours already reporting the same thing, and tells a ward officer which
+  problems are <em>forming</em> — not which tickets are oldest.</p>
+  <p>Civic services track · solo build · runs with <code>docker compose up --build</code></p>
+</section>
+
+<section>
+  <p class="kicker">01 · Problem and solution</p>
+  <h2>The problem</h2>
+  <p>A broken streetlight, a garbage pile, a dry tap: each is reported by one person, into
+  a form nobody reads, and disappears. Municipal dashboards show tickets. Nobody sees the
+  pattern forming, so nothing gets fixed until it is a crisis.</p>
+  <h2>The solution</h2>
+  <p class="big">The signal is not the complaint. It is the coincidence.</p>
+  <p>Five strangers, three languages, the same street, the same week — today that becomes
+  five unrelated tickets. CrowdPulse turns it into one issue with a trend. Three things
+  happen to every voice report:</p>
+  <ul>
+    <li><strong>One issue per real problem.</strong> A new report joins the best open issue
+    of the same category within 400 m and 72 hours, scored
+    <code>0.4·text similarity + 0.4·proximity + 0.2·recency</code>. Otherwise it opens a new
+    one. Five reports become “5 reports from 5 devices”, not five tickets.</li>
+    <li><strong>Honest confidence.</strong></li>
+  </ul>
+  <p>Shown as a visible breakdown, with the weights right there: 45% unique reporters, 25% text
+  agreement, 15% location tightness, 15% recency. The UI says “Medium confidence (58)”, never
+  “confirmed”. A lone report scores Low (39) and says so. Only a human can mark an issue
+  Verified.</p>
+  <ul>
+    <li><strong>Emerging detection against the area’s own baseline.</strong> ≥5 reports in
+    24 h, ≥3× the day before, from ≥4 devices raises an EMERGING flag — before anyone files
+    a complaint by hand.</li>
+  </ul>
+  <p>A resolved issue that reappears within 400 m is flagged <strong>recurring</strong> —
+  memory a complaint box does not have.</p>
+</section>
+
+<section>
+  <p class="kicker">02 · Who it is for</p>
+  <h2>Who has the problem</h2>
+  <div class="grid">
+    <div class="box">
+      <h3>Primary: the ward officer</h3>
+      <p>The municipal engineer who decides what gets fixed this week. Today they work from
+      ticket queues sorted by age. CrowdPulse sorts by <em>what is changing</em> — the
+      question they actually answer.</p>
+    </div>
+    <div class="box">
+      <h3>Secondary: the citizen</h3>
+      <p>Someone who will not fill a form: low literacy, a shared smartphone, a language the
+      portal does not offer. They speak; they never type. No account, no name.</p>
+    </div>
+  </div>
+  <h2 style="margin-top:18px">How many of them</h2>
+  <p>India has roughly <strong>4,800 urban local bodies</strong>. Larger cities take in
+  thousands of civic complaints a month; a single ward takes hundreds across a handful of
+  categories — exactly the volume this clustering is built for.</p>
+  <p>The addressable wedge is the <strong>~100 million urban Indians</strong> who use a
+  smartphone daily and have never filed a municipal complaint. Even one ward in one city is
+  a measurable pilot, because a ward office already handles hundreds of complaints a month —
+  the data to prove the flag works arrives in weeks, not years.</p>
+</section>
+
+<section>
+  <p class="kicker">03 · What it depends on</p>
+  <h2>Dependencies, and what happens if they fail</h2>
+  <table>
+    <tr><th style="width:26%">Dependency</th><th>If it gets costly or stops</th></tr>
+    <tr><td><strong>Wispr Flow</strong><br>dictation</td>
+        <td>Already optional. The same textarea accepts the browser’s own Web Speech API, so
+        the product works with Flow removed. The demo shows both paths.</td></tr>
+    <tr><td><strong>An LLM</strong><br>one call per report</td>
+        <td>Off by default. <code>AI_MODE=rules</code> runs a keyword normalizer in
+        English/Hindi/Telugu with no network and no key — that is what the submitted
+        container runs. Live mode is one switch, and any error or 8-second timeout falls back
+        to rules, so a dead API cannot break the app.</td></tr>
+    <tr><td><strong>Map tiles</strong><br>OpenStreetMap</td>
+        <td>No key, no billing. Fine at demo scale; a real deployment self-hosts a PMTiles
+        extract of India or moves to a paid provider — a config change, not a rewrite.</td></tr>
+    <tr><td><strong>Storage</strong></td>
+        <td>One JSON file today, so the build starts with one command and no database. The
+        store is one module with <code>load</code>/<code>save</code>; Postgres is a contained
+        change behind those two functions.</td></tr>
+    <tr><td><strong>Hosting</strong></td>
+        <td>One Node process, ~80 MB RAM, a free 1 GB VM. Nothing needs a managed service.</td></tr>
+  </table>
+  <p><strong>The honest summary:</strong> the only hard dependency is a Node runtime.
+  Everything that could cost money is off by default and degrades to a working app.</p>
+</section>
+
+<section>
+  <p class="kicker">04 · Launch plan</p>
+  <h2>How this reaches its first users</h2>
+  <h3>Week 1 — one ward, one officer</h3>
+  <p>One ward in Bapatla (the demo town), one ward officer, run as a shadow system beside
+  their existing complaint register. Success is not downloads; it is the officer opening
+  CrowdPulse before the register three mornings in a row.</p>
+  <h3>Weeks 2–4 — the citizen side without an app</h3>
+  <p>WhatsApp voice notes and a missed-call line: a citizen speaks in their language, the
+  same pipeline transcribes and clusters. No install, no form, no data cost — that is how
+  the next hundred users arrive.</p>
+  <h3>Month 2 — prove the flag is right</h3>
+  <p>Measure precision on the emerging signal: of the issues flagged EMERGING, how many did
+  the ward actually treat as urgent? Publish that number. A civic tool lives or dies on
+  whether the alert is trusted.</p>
+  <h3>Month 3+ — the second city</h3>
+  <p>Only after one ward shows repeat use. Then a municipal pilot priced per ward per month,
+  with the data export the officer already wants for their monthly report.</p>
+  <h2 style="margin-top:20px">Links</h2>
+  <p>Code: <strong>github.com/nvnjswaroop/Crowdpulse</strong> — <code>docker compose up --build</code>,
+  no keys needed.<br>
+  Demo video: <strong>&lt;YouTube link&gt;</strong><br>
+  Built voice-first with Wispr Flow: this deck, the README and the build prompts were
+  dictated, not typed.</p>
+</section>
+
+</body>
+</html>

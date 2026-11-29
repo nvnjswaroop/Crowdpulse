@@ -9,6 +9,8 @@ Wispr hackathon round 2 · civic services track.
 
 Report page and the confidence breakdown: `docs/report.png`, `docs/issue-detail.png`.
 
+Pitch deck: **`DECK.pdf`** (text source in `DECK.md`, print layout in `deck-print.html`).
+
 ---
 
 ## Run it with Docker (one command, no keys)
