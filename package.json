@@ -1,0 +1,21 @@
+{
+  "name": "crowdpulse",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "setup": "npm --prefix server install && npm --prefix web install",
+    "seed": "node server/seed.js",
+    "server": "node server/index.js",
+    "web": "npm --prefix web run dev",
+    "dev": "concurrently -n api,web -c cyan,magenta \"npm:server\" \"npm:web\"",
+    "build": "npm --prefix web run build",
+    "start": "npm run build && node server/index.js",
+    "test": "node server/core.js"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

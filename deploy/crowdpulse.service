@@ -1,0 +1,26 @@
+[Unit]
+Description=CrowdPulse (voice-first civic issues)
+After=network.target
+
+[Service]
+Type=simple
+# adjust these two if your user or path differs
+User=azureuser
+WorkingDirectory=/home/azureuser/crowdpulse
+
+Environment=NODE_ENV=production
+Environment=PORT=4000
+# generate real values:  openssl rand -hex 16
+Environment=ADMIN_TOKEN=change-me
+Environment=DEVICE_SALT=change-me
+Environment=AI_MODE=rules
+
+ExecStart=/usr/bin/node server/index.js
+Restart=always
+RestartSec=3
+
+# 1 GB VM: keep the app from taking the whole box down with it
+MemoryMax=400M
+
+[Install]
+WantedBy=multi-user.target
