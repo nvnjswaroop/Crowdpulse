@@ -141,47 +141,6 @@ the database. The transcript is stored; the audio never is.
 If `ADMIN_TOKEN` is set, `PATCH` requires an `x-admin-token` header — otherwise the
 admin buttons are open, which is fine for a demo and not for a public URL.
 
-## Deploy on a 1 GB Ubuntu VM (Azure)
-
-The app is one Node process and one JSON file, so a free 1 GB box is plenty.
-Measured footprint: ~80 MB RSS idle, no database, no tile server.
-
-```bash
-# 0) one-time: swap, because a 1 GB box will OOM during `vite build` without it
-sudo fallocate -l 2G /swapfile && sudo chmod 600 /swapfile
-sudo mkswap /swapfile && sudo swapon /swapfile
-echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
-
-# 1) node 20+
-curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
-sudo apt-get install -y nodejs git
-
-# 2) code + deps + build
-git clone https://github.com/<you>/crowdpulse.git ~/crowdpulse
-cd ~/crowdpulse && npm run setup && npm run build
-
-# 3) run it as a service
-sudo cp deploy/crowdpulse.service /etc/systemd/system/
-sudo sed -i "s/ADMIN_TOKEN=change-me/ADMIN_TOKEN=$(openssl rand -hex 16)/" /etc/systemd/system/crowdpulse.service
-sudo sed -i "s/DEVICE_SALT=change-me/DEVICE_SALT=$(openssl rand -hex 16)/" /etc/systemd/system/crowdpulse.service
-sudo systemctl daemon-reload && sudo systemctl enable --now crowdpulse
-curl -s localhost:4000/api/health
-```
-
-Then open port 4000 to the world: Azure portal → your VM → **Networking** →
-Add inbound port rule → destination port `4000`, protocol TCP, source Any.
-The app is now at `http://<vm-public-ip>:4000`.
-
-Notes that matter on a small box:
-
-- `MemoryMax=400M` in the unit stops a runaway from taking sshd down with it.
-- The JSON store lives on the VM's disk, so it survives restarts — unlike a PaaS
-  with an ephemeral filesystem. `data/` is gitignored: the app boots empty and
-  stays empty until someone reports something. Nothing is fabricated at boot.
-- No TLS. Fine for a hackathon link; put Caddy in front if you want https:// and a
-  domain (2 MB of RAM, `caddy reverse-proxy --from your.domain --to :4000`).
-- Re-seeding before a demo: `cd ~/crowdpulse && npm run seed && curl -X POST localhost:4000/api/__reload`.
-
 ## Map coverage
 
 The basemap is OpenStreetMap raster tiles: every state, district and pin code in
@@ -196,28 +155,11 @@ same Express app works well, and needs no tile server — but the extract is a
 1–2 GB download and a MapLibre rewrite of `MapView`, so it is a day of work, not an
 evening. The Leaflet + OSM path above answers "all of India" today.
 
-## Hackathon rules (checked against hackos.scaler.com/wispr, 29 Nov 2026)
+## Contributors
 
-- Solo entry, five theme tracks, civic services is track 01 — matches.
-- "Voice is the main way in, built hands-free with Wispr Flow": the report box is a
-  plain textarea so Flow dictates straight into it, and this README, the deck and the
-  build prompts were dictated with Flow. See *How Wispr Flow is used* above.
-- Any Indian language: English, Hindi and Telugu ship in the rules normalizer and the
-  dictation chip; adding a language is one entry in `LEX` (server/core.js).
-- Rounds: Round 1 closes 29 Nov 23:59 IST. **Round 2 build is submitted 30 Nov 23:59**,
-  one problem statement for everyone. One submission only.
-- Round 2 build checklist (from the participant dashboard), point by point:
-
-| Requirement | Where |
-|---|---|
-| Public GitHub project | github.com/nvnjswaroop/Crowdpulse |
-| `docker-compose.yml`, one command | `docker compose up --build` — verified: builds, boots, serves on :3000 |
-| Port exposes the app, not a default page | `3000:3000` → CrowdPulse UI (checked: title, JS asset, `/api/health` all 200) |
-| Starts with no secret keys | verified. `AI_MODE=rules` is the default; no key is read unless you opt in |
-| `.env.example` with placeholders, starts without `.env` | `.env.example` committed; container boots with no `.env` |
-| ~300+ lines written during the hackathon | 1,228 lines across 8 source files, plus the self-check in `server/core.js` |
-| Video ≤ 3 min, public or unlisted | to record — script in the original plan, 6 beats |
-| Deck as PDF, text-first, covering problem/solution, users, dependencies, launch | `DECK.md` — six sections in exactly that order |
+- [@nvnjswaroop](https://github.com/nvnjswaroop) — build, analysis pipeline, UI, deck
+- [@Lsaialekhya](https://github.com/Lsaialekhya)
+- [@Harshitha-cyber469](https://github.com/Harshitha-cyber469)
 
 ## Known limits
 
